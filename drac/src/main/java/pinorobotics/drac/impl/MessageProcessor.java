@@ -33,6 +33,8 @@ import pinorobotics.drac.messages.Motion;
 import pinorobotics.drac.metrics.DracMetrics;
 
 /**
+ * Processor of incoming messages from Dorna
+ *
  * @author lambdaprime intid@protonmail.com
  */
 public class MessageProcessor {
@@ -51,7 +53,7 @@ public class MessageProcessor {
     private MotionHolder lastMotion = new MotionHolder();
 
     public void process(Message message) {
-        LOGGER.fine("New message: {0}", message);
+        LOGGER.fine("incoming message: {0}", message);
         var cmd = message.command();
         // since motion messages received more often than any other we process them first
         if (Objects.equals(cmd, CommandType.MOTION)) {

@@ -29,7 +29,7 @@ import pinorobotics.drac.impl.DornaClientNoop;
 public class DornaClientFactory {
 
     /**
-     * Create client to Dorna2 Black (for other models use {@link #createClient(DornaClientConfig)}
+     * Create client for Dorna2 Black (for other models use {@link #createClient(DornaClientConfig)}
      * with explicit {@link DornaRobotModel})
      *
      * @param dornaUrl websocket URL of the Dorna Command Server

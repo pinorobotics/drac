@@ -25,7 +25,7 @@ import pinorobotics.drac.exceptions.DornaClientException;
 import pinorobotics.drac.messages.Motion;
 
 /**
- * Client to Dorna robotic arm.
+ * Client for Dorna robotic arm.
  *
  * <p>Offline operations does not involve any interactions with Dorna Command Server and so they are
  * cheap to call.

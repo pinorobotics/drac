@@ -41,7 +41,7 @@ import pinorobotics.drac.messages.Motion;
 import pinorobotics.drac.metrics.DracMetrics;
 
 /**
- * Client to Dorna Command Server
+ * Client for Dorna Command Server
  *
  * @author lambdaprime intid@protonmail.com
  */
