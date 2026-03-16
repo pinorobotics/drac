@@ -145,7 +145,8 @@ public class DornaClientImpl extends IdempotentService implements DornaClient {
         webSocket.request(1);
         var command =
                 """
-                {"cmd":"%s"}"""
+                {"cmd":"%s"}\
+                """
                         .formatted(CommandType.VERSION);
         VERSION_COUNT_METER.add(1);
         webSocket.sendText(command);
@@ -169,8 +170,9 @@ public class DornaClientImpl extends IdempotentService implements DornaClient {
         var future = messageProc.awaitResult(id);
         webSocket.request(1);
         var command =
-                """
-{"cmd":"%s","id":%d,"j0":%f,"j1":%f,"j2":%f,"j3":%f,"j4":%f,"j5":%f,"j6":%f,"j7":%f}"""
+"""
+{"cmd":"%s","id":%d,"j0":%f,"j1":%f,"j2":%f,"j3":%f,"j4":%f,"j5":%f,"j6":%f,"j7":%f}\
+"""
                         .formatted(
                                 CommandType.JOINT,
                                 id,
@@ -229,8 +231,9 @@ public class DornaClientImpl extends IdempotentService implements DornaClient {
                 isAsync ? CompletableFuture.completedFuture(null) : messageProc.awaitCompletion(id);
         webSocket.request(1);
         var command =
-                """
-{"cmd":"%s"%s,"j0":%f,"j1":%f,"j2":%f,"j3":%f,"j4":%f,"j5":%f,"j6":%f,"j7":%f,"rel":%d,"vel":%f,"accel":%f,"jerk":%f,"cont":%d}"""
+"""
+{"cmd":"%s"%s,"j0":%f,"j1":%f,"j2":%f,"j3":%f,"j4":%f,"j5":%f,"j6":%f,"j7":%f,"rel":%d,"vel":%f,"accel":%f,"jerk":%f,"cont":%d}\
+"""
                         .formatted(
                                 CommandType.JMOVE,
                                 isAsync ? "" : ",\"id\":" + id,
@@ -269,7 +272,7 @@ public class DornaClientImpl extends IdempotentService implements DornaClient {
                     > 5) {
                 if (dornaClientConfig.confirmMotorTurnOff()) {
                     LOGGER.warning(
-                            """
+"""
 
 
 Received request to turn off the motor. Turning off motor can potentially cause robot arm to fall [Dorna Robot User Manual (Last update on Aug 30, 2023): Dorna Lab: Motors]
@@ -299,7 +302,8 @@ To move robotic arm to home position automatically, type "h" and press Enter.
         webSocket.request(1);
         var command =
                 """
-                {"cmd":"%s","id":%d,"motor":%d}"""
+                {"cmd":"%s","id":%d,"motor":%d}\
+                """
                         .formatted(CommandType.MOTOR, id, val);
         MOTOR_COUNT_METER.add(1);
         webSocket.sendText(command);

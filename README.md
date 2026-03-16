@@ -4,7 +4,7 @@ NOTE: This is unofficial Dorna Java client. For official Dorna software follow h
 
 # Requirements
 
-Java 22+
+Java 25+
 
 # Download
 

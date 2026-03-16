@@ -4,7 +4,7 @@ buildscript {
     mavenCentral()
   }
   dependencies {
-    classpath "io.github.lambdaprime:id.xfunction:23.0"
+    classpath "io.github.lambdaprime:id.xfunction:27.0"
   }
 }
 
@@ -23,10 +23,15 @@ boolean isReleaseBuild() {
 
 apply plugin : 'eclipse'
 
-eclipse.classpath.file {
-  // instruct eclipse plugin to put everything to module path
-  whenMerged {
-    entries.findAll { it.kind == 'lib' }.each { it.entryAttributes['module'] = 'true' }
+eclipse {
+  classpath {
+    downloadJavadoc = true
+    file {
+      // instruct eclipse plugin to put everything to module path
+      whenMerged {
+        entries.findAll { it.kind == 'lib' }.each { it.entryAttributes['module'] = 'true' }
+      }
+    }
   }
 }
 
@@ -73,17 +78,29 @@ def packageDir = "$buildDir/package/${projectName}"
 
 ext.artifacts = fileTree(include: ['*'], dir: "$packageDir/libs")
 
-task createRelease(type: Zip) {
-  archiveFileName = "$releaseFileName"
-  destinationDirectory = file("$projectDir/release")
-  from file("$packageDir/..")
-}
-
 task copyLibs(type: Copy) {
   from configurations.customConfig 
   from jar.archiveFile
   into "${packageDir}/libs"
 }
+
+task createPackage(type: Copy, dependsOn: [copyLibs]) {
+  from "${project.rootDir}/README.md"
+  from "${project.rootDir}/LICENSE-2.0.txt"
+  into packageDir
+}
+
+task createRelease(type: Zip, dependsOn: [createPackage]) {
+  archiveFileName = "$releaseFileName"
+  destinationDirectory = file("$projectDir/release")
+  from file("$packageDir/..")
+}
+assemble.dependsOn createRelease
+
+task cleanRelease(type: Delete) {
+  delete "$projectDir/release/*-SNAPSHOT.zip"
+}
+clean.dependsOn cleanRelease
 
 task copyReadme(type: Copy) {
   from("../README.md")
@@ -94,21 +111,6 @@ task copyReadme(type: Copy) {
 // overwrite template README which comes from resources folder
 jar.dependsOn copyReadme
 javadoc.dependsOn copyReadme
-
-task createPackage(type: Copy, dependsOn: [copyLibs]) {
-  from "${project.rootDir}/README.md"
-  from "${project.rootDir}/LICENSE-2.0.txt"
-  into packageDir
-}
-
-task cleanRelease(type: Delete) {
-  delete "$packageDir"
-  delete "$projectDir/release/*-SNAPSHOT.zip"
-}
-
-createRelease.dependsOn createPackage
-assemble.dependsOn createRelease
-clean.dependsOn cleanRelease
 
 // run spotless and format code before the build
 classes.dependsOn spotlessApply

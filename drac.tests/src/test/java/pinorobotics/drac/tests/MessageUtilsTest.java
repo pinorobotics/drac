@@ -31,49 +31,67 @@ public class MessageUtilsTest {
         return Stream.of(
                 new TestCase(
                         """
-                        {"id": 111, "cmd":"jmove","rel":0,"j0":-10}""",
+                        {"id": 111, "cmd":"jmove","rel":0,"j0":-10}\
+                        """,
                         """
-                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}"""),
+                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}\
+                        """),
                 new TestCase(
                         """
-                        {"id" :111, "cmd":"jmove","rel":0,"j0":-10}""",
+                        {"id" :111, "cmd":"jmove","rel":0,"j0":-10}\
+                        """,
                         """
-                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}"""),
+                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}\
+                        """),
                 new TestCase(
                         """
-                        {"id":111, "cmd":"jmove","rel":0,"j0":-10}""",
+                        {"id":111, "cmd":"jmove","rel":0,"j0":-10}\
+                        """,
                         """
-                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}"""),
+                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}\
+                        """),
                 new TestCase(
                         """
-                        {"id"    : 1, "cmd":"jmove","rel":0,"j0":-10}""",
+                        {"id"    : 1, "cmd":"jmove","rel":0,"j0":-10}\
+                        """,
                         """
-                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}"""),
+                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}\
+                        """),
                 new TestCase(
                         """
-                        {"id"   :       1, "cmd":"jmove","rel":0,"j0":-10}""",
+                        {"id"   :       1, "cmd":"jmove","rel":0,"j0":-10}\
+                        """,
                         """
-                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}"""),
+                        {"id":222, "cmd":"jmove","rel":0,"j0":-10}\
+                        """),
                 new TestCase(
                         """
-                        {"cmd":"jmove","id":5,"rel":0,"j0":-10}""",
+                        {"cmd":"jmove","id":5,"rel":0,"j0":-10}\
+                        """,
                         """
-                        {"cmd":"jmove","id":222,"rel":0,"j0":-10}"""),
+                        {"cmd":"jmove","id":222,"rel":0,"j0":-10}\
+                        """),
                 new TestCase(
                         """
-                        {"cmd":"jmove","rel":0,"j0":-10,"id":5}""",
+                        {"cmd":"jmove","rel":0,"j0":-10,"id":5}\
+                        """,
                         """
-                        {"cmd":"jmove","rel":0,"j0":-10,"id":222}"""),
+                        {"cmd":"jmove","rel":0,"j0":-10,"id":222}\
+                        """),
                 new TestCase(
                         """
-                        {"cmd":"jmove","rel":0,"j0":-10,"ids":5}""",
+                        {"cmd":"jmove","rel":0,"j0":-10,"ids":5}\
+                        """,
                         """
-                        {"id":222,"cmd":"jmove","rel":0,"j0":-10,"ids":5}"""),
+                        {"id":222,"cmd":"jmove","rel":0,"j0":-10,"ids":5}\
+                        """),
                 new TestCase(
                         """
-                        {"cmd":"jmove"}""",
+                        {"cmd":"jmove"}\
+                        """,
                         """
-                        {"id":222,"cmd":"jmove"}"""));
+                        {"id":222,"cmd":"jmove"}\
+                        """));
     }
 
     @ParameterizedTest
